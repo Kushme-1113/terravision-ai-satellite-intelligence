@@ -1,0 +1,290 @@
+{
+  "project": "TerraVision AI \u2014 Explainable Satellite Image Classification",
+  "dataset": {
+    "source": "EuroSAT RGB (phelber/EuroSAT, Zenodo 7711810, Sentinel-2 Copernicus open data)",
+    "total_images": 27000,
+    "num_classes": 10,
+    "invalid_corrupt_images": 0,
+    "unexpected_shape_or_mode_count": 0,
+    "exact_md5_duplicates": 0,
+    "exact_dhash_collisions": 294,
+    "class_distribution": {
+      "AnnualCrop": 3000,
+      "Forest": 3000,
+      "HerbaceousVegetation": 3000,
+      "Residential": 3000,
+      "SeaLake": 3000,
+      "Highway": 2500,
+      "Industrial": 2500,
+      "PermanentCrop": 2500,
+      "River": 2500,
+      "Pasture": 2000
+    },
+    "split_counts": {
+      "train": 18900,
+      "val": 4050,
+      "test": 4050
+    },
+    "geographic_split_limitation": "EuroSAT RGB distributes class-sorted image patches without Sentinel-2 tile coordinates or geographic metadata; therefore, stratified MD5-grouped random splitting (70/15/15) is used rather than geographically separated holdouts."
+  },
+  "selected_model_on_val": "efficientnet_b0",
+  "checkpoint_size_mb": 15.6,
+  "model_comparison": [
+    {
+      "arch": "efficientnet_b0",
+      "num_params": 4020358,
+      "epochs_ran": 4,
+      "train_time_sec": 355.19,
+      "val_accuracy": 0.9832,
+      "val_macro_f1": 0.9824,
+      "test_accuracy": 0.9859,
+      "test_macro_precision": 0.9857,
+      "test_macro_recall": 0.9854,
+      "test_macro_f1": 0.9855,
+      "test_ece": 0.0042,
+      "cpu_latency_ms_per_image": 91.55
+    },
+    {
+      "arch": "resnet18",
+      "num_params": 11181642,
+      "epochs_ran": 4,
+      "train_time_sec": 171.07,
+      "val_accuracy": 0.9778,
+      "val_macro_f1": 0.977,
+      "test_accuracy": 0.9862,
+      "test_macro_precision": 0.9855,
+      "test_macro_recall": 0.9859,
+      "test_macro_f1": 0.9857,
+      "test_ece": 0.0019,
+      "cpu_latency_ms_per_image": 5.6
+    },
+    {
+      "arch": "custom_cnn",
+      "num_params": 94762,
+      "epochs_ran": 6,
+      "train_time_sec": 131.01,
+      "val_accuracy": 0.8486,
+      "val_macro_f1": 0.8399,
+      "test_accuracy": 0.8548,
+      "test_macro_precision": 0.8477,
+      "test_macro_recall": 0.8471,
+      "test_macro_f1": 0.8461,
+      "test_ece": 0.066,
+      "cpu_latency_ms_per_image": 1.27
+    }
+  ],
+  "best_model_per_class_test": {
+    "AnnualCrop": {
+      "precision": 0.9756,
+      "recall": 0.9778,
+      "f1-score": 0.9767,
+      "support": 450
+    },
+    "Forest": {
+      "precision": 0.9978,
+      "recall": 0.9956,
+      "f1-score": 0.9967,
+      "support": 450
+    },
+    "HerbaceousVegetation": {
+      "precision": 0.9736,
+      "recall": 0.9844,
+      "f1-score": 0.979,
+      "support": 450
+    },
+    "Highway": {
+      "precision": 0.9841,
+      "recall": 0.9893,
+      "f1-score": 0.9867,
+      "support": 375
+    },
+    "Industrial": {
+      "precision": 0.992,
+      "recall": 0.992,
+      "f1-score": 0.992,
+      "support": 375
+    },
+    "Pasture": {
+      "precision": 0.9799,
+      "recall": 0.9767,
+      "f1-score": 0.9783,
+      "support": 300
+    },
+    "PermanentCrop": {
+      "precision": 0.9679,
+      "recall": 0.9653,
+      "f1-score": 0.9666,
+      "support": 375
+    },
+    "Residential": {
+      "precision": 0.9933,
+      "recall": 0.9933,
+      "f1-score": 0.9933,
+      "support": 450
+    },
+    "River": {
+      "precision": 0.9946,
+      "recall": 0.984,
+      "f1-score": 0.9893,
+      "support": 375
+    },
+    "SeaLake": {
+      "precision": 0.9978,
+      "recall": 0.9956,
+      "f1-score": 0.9967,
+      "support": 450
+    }
+  },
+  "top_misclassifications": [
+    {
+      "true": "AnnualCrop",
+      "predicted": "PermanentCrop",
+      "count": 7
+    },
+    {
+      "true": "PermanentCrop",
+      "predicted": "AnnualCrop",
+      "count": 6
+    },
+    {
+      "true": "PermanentCrop",
+      "predicted": "HerbaceousVegetation",
+      "count": 6
+    },
+    {
+      "true": "HerbaceousVegetation",
+      "predicted": "Pasture",
+      "count": 4
+    },
+    {
+      "true": "River",
+      "predicted": "Highway",
+      "count": 4
+    },
+    {
+      "true": "HerbaceousVegetation",
+      "predicted": "PermanentCrop",
+      "count": 3
+    },
+    {
+      "true": "Pasture",
+      "predicted": "HerbaceousVegetation",
+      "count": 3
+    },
+    {
+      "true": "AnnualCrop",
+      "predicted": "Pasture",
+      "count": 2
+    }
+  ],
+  "statistical_spectral_eda": {
+    "sample_per_class": 80,
+    "total_patches_analyzed": 800,
+    "class_spectral_summary": [
+      {
+        "class": "AnnualCrop",
+        "n_sampled": 80,
+        "mean_R": 0.4934,
+        "mean_G": 0.4617,
+        "mean_B": 0.4567,
+        "mean_excess_green": -0.0267,
+        "std_excess_green": 0.0575
+      },
+      {
+        "class": "Forest",
+        "n_sampled": 80,
+        "mean_R": 0.1528,
+        "mean_G": 0.2536,
+        "mean_B": 0.296,
+        "mean_excess_green": 0.0584,
+        "std_excess_green": 0.055
+      },
+      {
+        "class": "HerbaceousVegetation",
+        "n_sampled": 80,
+        "mean_R": 0.3884,
+        "mean_G": 0.387,
+        "mean_B": 0.4055,
+        "mean_excess_green": -0.0198,
+        "std_excess_green": 0.0511
+      },
+      {
+        "class": "Highway",
+        "n_sampled": 80,
+        "mean_R": 0.3459,
+        "mean_G": 0.3785,
+        "mean_B": 0.4003,
+        "mean_excess_green": 0.0108,
+        "std_excess_green": 0.0496
+      },
+      {
+        "class": "Industrial",
+        "n_sampled": 80,
+        "mean_R": 0.4929,
+        "mean_G": 0.5009,
+        "mean_B": 0.5343,
+        "mean_excess_green": -0.0254,
+        "std_excess_green": 0.0327
+      },
+      {
+        "class": "Pasture",
+        "n_sampled": 80,
+        "mean_R": 0.2421,
+        "mean_G": 0.343,
+        "mean_B": 0.3612,
+        "mean_excess_green": 0.0828,
+        "std_excess_green": 0.0501
+      },
+      {
+        "class": "PermanentCrop",
+        "n_sampled": 80,
+        "mean_R": 0.4595,
+        "mean_G": 0.4478,
+        "mean_B": 0.443,
+        "mean_excess_green": -0.007,
+        "std_excess_green": 0.0402
+      },
+      {
+        "class": "Residential",
+        "n_sampled": 80,
+        "mean_R": 0.374,
+        "mean_G": 0.3941,
+        "mean_B": 0.432,
+        "mean_excess_green": -0.0178,
+        "std_excess_green": 0.032
+      },
+      {
+        "class": "River",
+        "n_sampled": 80,
+        "mean_R": 0.2646,
+        "mean_G": 0.3431,
+        "mean_B": 0.3841,
+        "mean_excess_green": 0.0376,
+        "std_excess_green": 0.046
+      },
+      {
+        "class": "SeaLake",
+        "n_sampled": 80,
+        "mean_R": 0.1855,
+        "mean_G": 0.2777,
+        "mean_B": 0.3422,
+        "mean_excess_green": 0.0276,
+        "std_excess_green": 0.071
+      }
+    ],
+    "statistical_tests": {
+      "excess_green_one_way_anova": {
+        "F_stat": 46.79,
+        "p_value": 1.376e-67
+      },
+      "excess_green_kruskal_wallis": {
+        "H_stat": 295.85,
+        "p_value": 1.983e-58
+      },
+      "blue_channel_one_way_anova": {
+        "F_stat": 87.86,
+        "p_value": 9.96e-113
+      }
+    }
+  }
+}
