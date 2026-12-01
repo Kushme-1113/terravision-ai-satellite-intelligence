@@ -1,5 +1,10 @@
 # TerraVision AI — Explainable Satellite Image Classification
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20App-0074B8?style=for-the-badge)](https://terravision-ai-satellite-intelligence-a5vnbesxyscjpdas5c6rcz.streamlit.app/)
+
+- **Live Public Demo:** [https://terravision-ai-satellite-intelligence-a5vnbesxyscjpdas5c6rcz.streamlit.app/](https://terravision-ai-satellite-intelligence-a5vnbesxyscjpdas5c6rcz.streamlit.app/)
+- **Source Repository:** [https://github.com/Kushme-1113/terravision-ai-satellite-intelligence](https://github.com/Kushme-1113/terravision-ai-satellite-intelligence)
+
 > End-to-end Sentinel-2 RGB land-cover classification (`27,000` labeled patches across `10` classes) comparing Custom CNN vs Transfer Learning (`ResNet-18` & `EfficientNet-B0`), Expected Calibration Error (ECE), Grad-CAM spatial explainability, FastAPI serving, and an interactive Streamlit inspection dashboard.
 
 ## Verified Quantitative Results (Holdout Test Set: `n = 4,050`, MD5-Grouped 70/15/15 Split)
